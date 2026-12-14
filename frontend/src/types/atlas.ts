@@ -105,6 +105,40 @@ export interface EurlexRefreshResult {
   message: string;
 }
 
+export interface GeoJSONLineString {
+  type: 'LineString';
+  coordinates: [number, number][];
+}
+
+export interface GridLineProperties {
+  line_id: string;
+  name: string;
+  voltage_level: 'THT' | 'HT';
+  voltage_kv: string;
+  technology: 'AC' | 'HVDC';
+  capacity_mw: number;
+  status: 'En service' | 'En construction' | 'En projet';
+  sponsor_type: 'UE_PCI' | 'NATIONAL';
+  sponsor_label: string;
+  countries: string[];
+  operators: string[];
+  commissioning_year: string;
+  estimated_budget_eur_m: number | null;
+  description: string;
+  source_url: string;
+}
+
+export interface GridLineFeature {
+  type: 'Feature';
+  geometry: GeoJSONLineString;
+  properties: GridLineProperties;
+}
+
+export interface GridLineFeatureCollection {
+  type: 'FeatureCollection';
+  features: GridLineFeature[];
+}
+
 export const COUNTRY_LABELS: Record<string, string> = {
   FR: 'France',
   GB: 'Royaume-Uni',
