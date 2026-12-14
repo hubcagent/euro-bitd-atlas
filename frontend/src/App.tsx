@@ -5,11 +5,13 @@ import {
   Globe2,
   Map as MapIcon,
   Shield,
+  Zap,
 } from 'lucide-react';
 import { EuRegulationTab } from './components/EuRegulationTab';
 import { FacilityDrawer } from './components/FacilityDrawer';
 import { FilterSidebar } from './components/FilterSidebar';
 import { MapCanvas } from './components/MapCanvas';
+import { PowerGridTab } from './components/PowerGridTab';
 import {
   AtlasMetadata,
   DEFAULT_COMPANY_COLORS,
@@ -17,11 +19,12 @@ import {
   EurlexRefreshResult,
   FacilityFeature,
   FacilityFeatureCollection,
+  GridLineFeatureCollection,
   RegulationIndustry,
   SynergyMatch,
 } from './types/atlas';
 
-type ActiveTab = 'map' | 'regulations';
+type ActiveTab = 'map' | 'regulations' | 'grid';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
 
@@ -53,6 +56,10 @@ export const App: React.FC = () => {
   });
   const [regulations, setRegulations] = useState<RegulationIndustry[]>([]);
   const [synergies, setSynergies] = useState<SynergyMatch[]>([]);
+  const [gridLines, setGridLines] = useState<GridLineFeatureCollection>({
+    type: 'FeatureCollection',
+    features: [],
+  });
 
   // État des filtres BITD (filtrage client instantané <10ms pour réactivité carte <100ms)
   const [selectedCompanies, setSelectedCompanies] = useState<Set<string>>(new Set());
@@ -72,12 +79,13 @@ export const App: React.FC = () => {
       setLoading(true);
       setError(null);
       try {
-        const [metaRes, facRes, regRes, basinRes, synRes] = await Promise.all([
+        const [metaRes, facRes, regRes, basinRes, synRes, gridRes] = await Promise.all([
           fetch(`${API_BASE}/api/v1/metadata`),
           fetch(`${API_BASE}/api/v1/facilities/geojson`),
           fetch(`${API_BASE}/api/v1/regulations/industries`),
           fetch(`${API_BASE}/api/v1/regulations/basins/geojson`),
           fetch(`${API_BASE}/api/v1/synergies?max_distance_km=150`),
+          fetch(`${API_BASE}/api/v1/grid/lines/geojson`),
         ]);
 
         if (!metaRes.ok || !facRes.ok || !regRes.ok || !basinRes.ok) {
@@ -86,18 +94,22 @@ export const App: React.FC = () => {
           );
         }
 
-        const [metaData, facData, regData, basinData, synData]: [
+        const [metaData, facData, regData, basinData, synData, gridData]: [
           AtlasMetadata,
           FacilityFeatureCollection,
           RegulationIndustry[],
           EnergyBasinFeatureCollection,
           SynergyMatch[],
+          GridLineFeatureCollection,
         ] = await Promise.all([
           metaRes.json(),
           facRes.json(),
           regRes.json(),
           basinRes.json(),
           synRes.ok ? synRes.json() : Promise.resolve([]),
+          gridRes.ok
+            ? gridRes.json()
+            : Promise.resolve({ type: 'FeatureCollection', features: [] }),
         ]);
 
         if (cancelled) return;
@@ -107,6 +119,7 @@ export const App: React.FC = () => {
         setRegulations(regData);
         setAllBasins(basinData);
         setSynergies(synData);
+        setGridLines(gridData);
 
         setSelectedCompanies(new Set(metaData.companies.map((c) => c.name)));
         setSelectedCountries(new Set(metaData.countries));
@@ -327,6 +340,18 @@ export const App: React.FC = () => {
             <BookOpen className="h-3.5 w-3.5" />
             Réglementations UE ({regulations.length})
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('grid')}
+            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+              activeTab === 'grid'
+                ? 'bg-amber-600 text-white shadow'
+                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+            }`}
+          >
+            <Zap className="h-3.5 w-3.5" />
+            Réseaux THT / HT ({gridLines.features.length})
+          </button>
         </nav>
 
         {/* Indicateur statut backend */}
@@ -407,13 +432,15 @@ export const App: React.FC = () => {
               />
             </div>
           </>
-        ) : (
+        ) : activeTab === 'regulations' ? (
           <EuRegulationTab
             regulations={regulations}
             synergies={synergies}
             onRefreshEurlex={handleRefreshEurlex}
             onOpenBasinsOnMap={handleOpenBasinsOnMap}
           />
+        ) : (
+          <PowerGridTab gridLines={gridLines} />
         )}
       </main>
     </div>
