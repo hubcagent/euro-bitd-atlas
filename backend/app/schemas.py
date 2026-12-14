@@ -136,3 +136,46 @@ class EurlexRefreshResult(BaseModel):
     sparql_records_fetched: int
     regulations_count: int
     message: str
+
+
+class GeoJSONLineString(BaseModel):
+    """Géométrie GeoJSON LineString [[lon, lat], ...]."""
+
+    type: Literal["LineString"] = "LineString"
+    coordinates: list[tuple[float, float]]
+
+
+class GridLineProperties(BaseModel):
+    """Propriétés d'une ligne ou d'un projet électrique THT / HT en Europe."""
+
+    line_id: str
+    name: str
+    voltage_level: Literal["THT", "HT"]
+    voltage_kv: str
+    technology: Literal["AC", "HVDC"]
+    capacity_mw: int
+    status: Literal["En service", "En construction", "En projet"]
+    sponsor_type: Literal["UE_PCI", "NATIONAL"]
+    sponsor_label: str
+    countries: list[str]
+    operators: list[str]
+    commissioning_year: str
+    estimated_budget_eur_m: int | None = None
+    description: str
+    source_url: str
+
+
+class GridLineFeature(BaseModel):
+    """Feature GeoJSON représentant un corridor électrique THT/HT."""
+
+    type: Literal["Feature"] = "Feature"
+    geometry: GeoJSONLineString
+    properties: GridLineProperties
+
+
+class GridLineFeatureCollection(BaseModel):
+    """FeatureCollection GeoJSON des lignes THT/HT européennes."""
+
+    type: Literal["FeatureCollection"] = "FeatureCollection"
+    features: list[GridLineFeature]
+
