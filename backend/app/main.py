@@ -28,7 +28,11 @@ from app.schemas import (
     FacilityFeature,
     FacilityFeatureCollection,
     FacilityProperties,
+    GeoJSONLineString,
     GeoJSONPoint,
+    GridLineFeature,
+    GridLineFeatureCollection,
+    GridLineProperties,
     ProductionItem,
     RegulationIndustryOut,
     SynergyMatch,
@@ -44,6 +48,7 @@ logging.basicConfig(
 logger = logging.getLogger("euro_bitd_atlas.api")
 
 SEED_FILE = Path(__file__).resolve().parent.parent / "seed" / "initial_bitd_data.json"
+GRID_SEED_FILE = Path(__file__).resolve().parent.parent / "seed" / "initial_grid_data.json"
 
 # Palette de couleurs distincte et contrastée par maître d'œuvre BITD
 COMPANY_COLORS: dict[str, str] = {
@@ -483,3 +488,77 @@ def get_spatial_synergies(
     """Croise spatialement les sites BITD avec les bassins industriels énergétiques UE."""
     reg_filter = None if not regulation or regulation.upper() == "ALL" else regulation.strip()
     return compute_spatial_synergies(db, max_distance_km=max_distance_km, regulation_code=reg_filter)
+
+
+def _load_grid_lines_filtered(
+    sponsor_type: str | None = None,
+    voltage_level: str | None = None,
+    status: str | None = None,
+    country: str | None = None,
+    search: str | None = None,
+) -> list[dict]:
+    """Charge et filtre les lignes/projets THT & HT européens depuis initial_grid_data.json."""
+    if not GRID_SEED_FILE.exists():
+        return []
+    payload = load_seed_payload(GRID_SEED_FILE)
+    lines = list(payload.get("grid_lines", []))
+
+    if sponsor_type and sponsor_type.upper() != "ALL":
+        lines = [l for l in lines if l["sponsor_type"] == sponsor_type]
+    if voltage_level and voltage_level.upper() != "ALL":
+        lines = [l for l in lines if l["voltage_level"] == voltage_level]
+    if status and status.upper() != "ALL":
+        lines = [l for l in lines if l["status"] == status]
+    if country and country.upper() != "ALL":
+        c = country.upper()
+        lines = [l for l in lines if c in l.get("countries", [])]
+    if search and search.strip():
+        q = search.strip().lower()
+        lines = [
+            l
+            for l in lines
+            if q in l["name"].lower()
+            or q in l["description"].lower()
+            or q in l["sponsor_label"].lower()
+            or any(q in op.lower() for op in l.get("operators", []))
+        ]
+    return lines
+
+
+@app.get("/api/v1/grid/lines/geojson", response_model=GridLineFeatureCollection)
+def get_grid_lines_geojson(
+    sponsor_type: str | None = Query(default=None, description="UE_PCI ou NATIONAL"),
+    voltage_level: str | None = Query(default=None, description="THT ou HT"),
+    status: str | None = Query(default=None),
+    country: str | None = Query(default=None),
+    search: str | None = Query(default=None),
+) -> GridLineFeatureCollection:
+    """Expose les lignes et projets THT/HT européens au format GeoJSON LineString."""
+    lines = _load_grid_lines_filtered(sponsor_type, voltage_level, status, country, search)
+    features = [
+        GridLineFeature(
+            geometry=GeoJSONLineString(
+                coordinates=[(float(lon), float(lat)) for lon, lat in item["coordinates"]]
+            ),
+            properties=GridLineProperties(
+                line_id=item["line_id"],
+                name=item["name"],
+                voltage_level=item["voltage_level"],
+                voltage_kv=item["voltage_kv"],
+                technology=item["technology"],
+                capacity_mw=int(item["capacity_mw"]),
+                status=item["status"],
+                sponsor_type=item["sponsor_type"],
+                sponsor_label=item["sponsor_label"],
+                countries=list(item["countries"]),
+                operators=list(item["operators"]),
+                commissioning_year=str(item["commissioning_year"]),
+                estimated_budget_eur_m=item.get("estimated_budget_eur_m"),
+                description=item["description"],
+                source_url=item["source_url"],
+            ),
+        )
+        for item in lines
+    ]
+    return GridLineFeatureCollection(features=features)
+
