@@ -1,0 +1,1340 @@
+{
+  "facilities": [
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000001",
+      "company_parent": "Airbus Defence & Space",
+      "company_local": "Airbus Defence and Space SAS",
+      "country_iso2": "FR",
+      "facility_name": "Site de Toulouse-Palays",
+      "address": "31 Rue des Cosmonautes, 31400 Toulouse, France",
+      "latitude": 43.5594,
+      "longitude": 1.4946,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 3200,
+      "productions": [
+        {
+          "category": "Systèmes spatiaux & Satellites",
+          "program_name": "CSO / Syracuse IV / Pléiades Neo",
+          "technical_description": "Intégration finale, essais vide thermique et qualification de satellites d'observation militaire et télécommunications sécurisées"
+        },
+        {
+          "category": "Renseignement & Cyber",
+          "program_name": "Eurodrone / FCAS Cloud",
+          "technical_description": "Architecture système, liaisons de données sécurisées et stations sol de traitement IMINT"
+        }
+      ],
+      "source_url": "https://www.airbus.com/en/products-services/defence",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000002",
+      "company_parent": "Airbus Defence & Space",
+      "company_local": "Airbus Defence and Space GmbH",
+      "country_iso2": "DE",
+      "facility_name": "Site de Manching",
+      "address": "Rechliner Straße, 85077 Manching, Allemagne",
+      "latitude": 48.7161,
+      "longitude": 11.5339,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 4000,
+      "productions": [
+        {
+          "category": "Aviation de combat",
+          "program_name": "Eurofighter Typhoon / FCAS",
+          "technical_description": "Assemblage final des Eurofighter allemands, essais en vol militaires et démonstrateurs NGF"
+        },
+        {
+          "category": "MRO & Systèmes aériens sans pilote",
+          "program_name": "Tornado / Eurodrone",
+          "technical_description": "Maintenance lourde, modernisation avionique et intégration de drones MALE"
+        }
+      ],
+      "source_url": "https://www.airbus.com/en/who-we-are/our-worldwide-presence/airbus-in-germany",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000003",
+      "company_parent": "Airbus Defence & Space",
+      "company_local": "Airbus Defence and Space S.A.U.",
+      "country_iso2": "ES",
+      "facility_name": "Site de Séville-San Pablo (FAL)",
+      "address": "Avenida García Morato s/n, 41020 Sevilla, Espagne",
+      "latitude": 37.4233,
+      "longitude": -5.8931,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 2600,
+      "productions": [
+        {
+          "category": "Transport militaire tactique et stratégique",
+          "program_name": "A400M Atlas / C295",
+          "technical_description": "Ligne d'assemblage final (FAL) unique pour l'A400M et les avions de transport tactique C295"
+        }
+      ],
+      "source_url": "https://www.airbus.com/en/who-we-are/our-worldwide-presence/airbus-in-spain",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000004",
+      "company_parent": "Airbus Defence & Space",
+      "company_local": "Airbus Defence and Space S.A.U.",
+      "country_iso2": "ES",
+      "facility_name": "Site de Getafe",
+      "address": "Avenida John Lennon s/n, 28906 Getafe, Madrid, Espagne",
+      "latitude": 40.2994,
+      "longitude": -3.7261,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 4800,
+      "productions": [
+        {
+          "category": "Ravitaillement en vol & Aérostructures",
+          "program_name": "A330 MRTT / Eurofighter",
+          "technical_description": "Conversion militaire A330 MRTT, perche de ravitaillement et voilure droite Eurofighter"
+        }
+      ],
+      "source_url": "https://www.airbus.com/en/who-we-are/our-worldwide-presence/airbus-in-spain",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000005",
+      "company_parent": "Airbus Defence & Space",
+      "company_local": "Airbus Defence and Space Ltd",
+      "country_iso2": "GB",
+      "facility_name": "Site de Stevenage",
+      "address": "Gunnels Wood Road, Stevenage SG1 2AS, Royaume-Uni",
+      "latitude": 51.9016,
+      "longitude": -0.2158,
+      "facility_role": "R&D",
+      "estimated_headcount": 3000,
+      "productions": [
+        {
+          "category": "Télécommunications spatiales militaires",
+          "program_name": "Skynet 6A",
+          "technical_description": "Conception, plateformes satellitaires et charges utiles de télécommunications militaires sécurisées"
+        }
+      ],
+      "source_url": "https://www.airbus.com/en/who-we-are/our-worldwide-presence/airbus-in-the-uk",
+      "confidence_score": 0.96
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000006",
+      "company_parent": "Thales",
+      "company_local": "Thales DMS France",
+      "country_iso2": "FR",
+      "facility_name": "Site d'Élancourt",
+      "address": "2 Avenue Gay-Lussac, 78990 Élancourt, France",
+      "latitude": 48.7825,
+      "longitude": 1.9617,
+      "facility_role": "Sous-ensemble critique",
+      "estimated_headcount": 2700,
+      "productions": [
+        {
+          "category": "Optronique & Guerre électronique",
+          "program_name": "Rafale (SPECTRA / OSF / TALIOS)",
+          "technical_description": "Pods de désignation laser TALIOS, systèmes d'autoprotection SPECTRA et caméras thermiques durcies"
+        }
+      ],
+      "source_url": "https://www.thalesgroup.com/fr/countries/europe/france",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000007",
+      "company_parent": "Thales",
+      "company_local": "Thales LAS France",
+      "country_iso2": "FR",
+      "facility_name": "Site de Limours",
+      "address": "Voie Pierre Sémard, 91470 Limours, France",
+      "latitude": 48.6458,
+      "longitude": 2.0752,
+      "facility_role": "Sous-ensemble critique",
+      "estimated_headcount": 1500,
+      "productions": [
+        {
+          "category": "Radars de défense aérienne",
+          "program_name": "Ground Master 400 Alpha / SAMP-T NG",
+          "technical_description": "Intégration et essais de radars AESA longue portée et de défense sol-air"
+        }
+      ],
+      "source_url": "https://www.thalesgroup.com/fr/markets/defence-and-security",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000008",
+      "company_parent": "Thales",
+      "company_local": "Thales SIX GTS France",
+      "country_iso2": "FR",
+      "facility_name": "Site de Cholet",
+      "address": "110 Avenue du Maréchal Leclerc, 49300 Cholet, France",
+      "latitude": 47.0604,
+      "longitude": -0.8794,
+      "facility_role": "Sous-ensemble critique",
+      "estimated_headcount": 2100,
+      "productions": [
+        {
+          "category": "Radiocommunications tactiques & Chiffrement",
+          "program_name": "SCORPION / CONTACT",
+          "technical_description": "Postes radio logiciels CONTACT, équipements de guerre électronique terrestre et cryptographie"
+        }
+      ],
+      "source_url": "https://www.thalesgroup.com/fr/countries/europe/france",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000009",
+      "company_parent": "Thales",
+      "company_local": "Thales UK Ltd",
+      "country_iso2": "GB",
+      "facility_name": "Site de Belfast (Castlereagh)",
+      "address": "Alanbrooke Road, Belfast BT6 9HB, Royaume-Uni",
+      "latitude": 54.5764,
+      "longitude": -5.8878,
+      "facility_role": "Munitions / Énergétique",
+      "estimated_headcount": 900,
+      "productions": [
+        {
+          "category": "Missiles légers & Défense sol-air",
+          "program_name": "Starstreak / LMM Martlet / NLAW",
+          "technical_description": "Assemblage final de missiles anti-aériens très courte portée et missiles antichars légers"
+        }
+      ],
+      "source_url": "https://www.thalesgroup.com/en/countries/europe/united-kingdom",
+      "confidence_score": 0.96
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000010",
+      "company_parent": "Thales",
+      "company_local": "Thales Deutschland GmbH",
+      "country_iso2": "DE",
+      "facility_name": "Site de Ditzingen",
+      "address": "Thalesplatz 1, 71254 Ditzingen, Allemagne",
+      "latitude": 48.8266,
+      "longitude": 9.0672,
+      "facility_role": "R&D",
+      "estimated_headcount": 1600,
+      "productions": [
+        {
+          "category": "Systèmes de commandement & Naval",
+          "program_name": "F126 Frigate / TACTICOS",
+          "technical_description": "Systèmes de gestion de combat naval, intégration capteurs et réseaux tactiques"
+        }
+      ],
+      "source_url": "https://www.thalesgroup.com/en/countries/europe/germany",
+      "confidence_score": 0.94
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000011",
+      "company_parent": "Safran",
+      "company_local": "Safran Aircraft Engines",
+      "country_iso2": "FR",
+      "facility_name": "Site de Gennevilliers",
+      "address": "171 Boulevard de Valmy, 92700 Colombes / Gennevilliers, France",
+      "latitude": 48.9261,
+      "longitude": 2.2889,
+      "facility_role": "Sous-ensemble critique",
+      "estimated_headcount": 2100,
+      "productions": [
+        {
+          "category": "Propulsion aéronautique",
+          "program_name": "M88 / Rafale",
+          "technical_description": "Forge, fonderie monocristalline et usinage d'aubes de turbines et pièces tournantes haute température"
+        }
+      ],
+      "source_url": "https://www.safran-group.com/fr/implantations",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000012",
+      "company_parent": "Safran",
+      "company_local": "Safran Aircraft Engines",
+      "country_iso2": "FR",
+      "facility_name": "Site de Villaroche",
+      "address": "Rond-Point René Ravaud, 77550 Réau, France",
+      "latitude": 48.6064,
+      "longitude": 2.6625,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 4300,
+      "productions": [
+        {
+          "category": "Propulsion militaire",
+          "program_name": "M88 / TP400 / NGF FCAS",
+          "technical_description": "Assemblage final, bancs d'essais moteurs militaires M88 et R&D propulsion nouvelle génération"
+        }
+      ],
+      "source_url": "https://www.safran-group.com/fr/implantations",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000013",
+      "company_parent": "Safran",
+      "company_local": "Safran Helicopter Engines",
+      "country_iso2": "FR",
+      "facility_name": "Site de Bordes",
+      "address": "Avenue Joseph Szydlowski, 64510 Bordes, France",
+      "latitude": 43.2375,
+      "longitude": -0.2817,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 2400,
+      "productions": [
+        {
+          "category": "Turbomoteurs d'hélicoptères",
+          "program_name": "NH90 / Tigre / H160M Guépard",
+          "technical_description": "Conception, assemblage et essais des turbomoteurs RTM322, MTR390 et Arrano"
+        }
+      ],
+      "source_url": "https://www.safran-group.com/fr/societes/safran-helicopter-engines",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000014",
+      "company_parent": "Safran",
+      "company_local": "Safran Electronics & Defense",
+      "country_iso2": "FR",
+      "facility_name": "Site de Montluçon",
+      "address": "Route de Quinssaines, 03100 Montluçon, France",
+      "latitude": 46.3401,
+      "longitude": 2.5736,
+      "facility_role": "Sous-ensemble critique",
+      "estimated_headcount": 1150,
+      "productions": [
+        {
+          "category": "Navigation inertielle & Armement air-sol",
+          "program_name": "AASM Hammer / Patroller / SNLE",
+          "technical_description": "Centrales inertielles gyrolaser haute précision, kits de guidage AASM et intégration drones Patroller"
+        }
+      ],
+      "source_url": "https://www.safran-group.com/fr/societes/safran-electronics-defense",
+      "confidence_score": 0.96
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000015",
+      "company_parent": "Naval Group",
+      "company_local": "Naval Group SA",
+      "country_iso2": "FR",
+      "facility_name": "Chantier naval de Lorient",
+      "address": "Boulevard de la Normandie, 56100 Lorient, France",
+      "latitude": 47.7429,
+      "longitude": -3.3562,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 3100,
+      "productions": [
+        {
+          "category": "Bâtiments de surface",
+          "program_name": "FDI (Frégates de Défense et d'Intervention) / FREMM",
+          "technical_description": "Construction de coques militaires, intégration des systèmes de combat SETIS et armement des frégates"
+        }
+      ],
+      "source_url": "https://www.naval-group.com/fr/nos-implantations",
+      "confidence_score": 0.99
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000016",
+      "company_parent": "Naval Group",
+      "company_local": "Naval Group SA",
+      "country_iso2": "FR",
+      "facility_name": "Chantier naval de Cherbourg",
+      "address": "Rue de l'Abbaye, 50100 Cherbourg-en-Cotentin, France",
+      "latitude": 49.6478,
+      "longitude": -1.6352,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 3500,
+      "productions": [
+        {
+          "category": "Sous-marins nucléaires et conventionnels",
+          "program_name": "SNA Suffren (Barracuda) / SNLE 3G / Scorpène",
+          "technical_description": "Chaudronnerie de coques résistantes, assemblage final et mise à l'eau des sous-marins"
+        }
+      ],
+      "source_url": "https://www.naval-group.com/fr/nos-implantations",
+      "confidence_score": 0.99
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000017",
+      "company_parent": "Naval Group",
+      "company_local": "Naval Group SA",
+      "country_iso2": "FR",
+      "facility_name": "Site de Nantes-Indret",
+      "address": "La Montagne, 44620 Indre, France",
+      "latitude": 47.1932,
+      "longitude": -1.6744,
+      "facility_role": "Sous-ensemble critique",
+      "estimated_headcount": 1500,
+      "productions": [
+        {
+          "category": "Propulsion navale nucléaire et conventionnelle",
+          "program_name": "SNLE 3G / PANG / Suffren",
+          "technical_description": "Conception et fabrication des chaufferies nucléaires embarquées et appareils propulsifs silencieux"
+        }
+      ],
+      "source_url": "https://www.naval-group.com/fr/nos-implantations",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000018",
+      "company_parent": "Naval Group",
+      "company_local": "Naval Group SA",
+      "country_iso2": "FR",
+      "facility_name": "Site de Toulon-Ollioules",
+      "address": "Base Navale de Toulon, 83000 Toulon, France",
+      "latitude": 43.1167,
+      "longitude": 5.9154,
+      "facility_role": "MRO / Maintenance",
+      "estimated_headcount": 2900,
+      "productions": [
+        {
+          "category": "Maintien en Condition Opérationnelle (MCO)",
+          "program_name": "Porte-avions Charles de Gaulle / SNA / FREMM",
+          "technical_description": "Arrêts techniques majeurs, rechargement combustibles nucléaires et modernisation systèmes de combat"
+        }
+      ],
+      "source_url": "https://www.naval-group.com/fr/nos-implantations",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000019",
+      "company_parent": "KNDS",
+      "company_local": "KNDS France (ex-Nexter)",
+      "country_iso2": "FR",
+      "facility_name": "Site de Roanne",
+      "address": "13 Route de la Minière / Boulevard de Valmy, 42300 Roanne, France",
+      "latitude": 46.0468,
+      "longitude": 4.0728,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 1600,
+      "productions": [
+        {
+          "category": "Blindés & Artillerie",
+          "program_name": "CAESAR MkII / Griffon / Jaguar / Leclerc XLR",
+          "technical_description": "Assemblage final des camions équipés d'un système d'artillerie CAESAR, blindés SCORPION et rénovation chars Leclerc"
+        }
+      ],
+      "source_url": "https://www.knds.fr/implantations",
+      "confidence_score": 0.99
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000020",
+      "company_parent": "KNDS",
+      "company_local": "KNDS France (ex-Nexter)",
+      "country_iso2": "FR",
+      "facility_name": "Site de Bourges (Canons & Munitions)",
+      "address": "7 Route de Guerry, 18000 Bourges, France",
+      "latitude": 47.0772,
+      "longitude": 2.4158,
+      "facility_role": "Munitions / Énergétique",
+      "estimated_headcount": 1000,
+      "productions": [
+        {
+          "category": "Tubes d'artillerie & Munitions gros calibre",
+          "program_name": "155mm LU211 / BONUS / Canon 155mm CAESAR",
+          "technical_description": "Forge et rayage de canons 155 mm et 120 mm, ingénierie et pyrotechnie munitions d'artillerie"
+        }
+      ],
+      "source_url": "https://www.knds.fr/implantations",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000021",
+      "company_parent": "KNDS",
+      "company_local": "KNDS Deutschland (ex-KMW)",
+      "country_iso2": "DE",
+      "facility_name": "Site de Munich-Allach",
+      "address": "Krauss-Maffei-Straße 11, 80997 München, Allemagne",
+      "latitude": 48.1912,
+      "longitude": 11.4628,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 2300,
+      "productions": [
+        {
+          "category": "Chars de combat lourds",
+          "program_name": "Leopard 2A8 / MGCS",
+          "technical_description": "Intégration finale, essais dynamiques et ingénierie des chars de combat Leopard 2 et futur MGCS"
+        }
+      ],
+      "source_url": "https://www.knds.de/en/company/locations/",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000022",
+      "company_parent": "KNDS",
+      "company_local": "KNDS Deutschland",
+      "country_iso2": "DE",
+      "facility_name": "Site de Kassel",
+      "address": "August-Bode-Straße 1, 34127 Kassel, Allemagne",
+      "latitude": 51.3358,
+      "longitude": 9.4882,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 1200,
+      "productions": [
+        {
+          "category": "Artillerie automotrice & Véhicules blindés",
+          "program_name": "PzH 2000 / RCH 155 / Boxer",
+          "technical_description": "Production des châssis et assemblage final de systèmes d'artillerie blindés et véhicules Boxer"
+        }
+      ],
+      "source_url": "https://www.knds.de/en/company/locations/",
+      "confidence_score": 0.96
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000023",
+      "company_parent": "MBDA",
+      "company_local": "MBDA France",
+      "country_iso2": "FR",
+      "facility_name": "Site de Bourges-Subdray",
+      "address": "Route d'Issoudun, 18570 Le Subdray, France",
+      "latitude": 47.0225,
+      "longitude": 2.2994,
+      "facility_role": "Munitions / Énergétique",
+      "estimated_headcount": 1400,
+      "productions": [
+        {
+          "category": "Missiles tactiques et stratégiques",
+          "program_name": "ASTER 30 / SCALP-EG / Exocet / MICA NG",
+          "technical_description": "Intégration pyrotechnique finale, assemblage de missiles et essais environnementaux"
+        }
+      ],
+      "source_url": "https://www.mbda-systems.com/about-us/mbda-in-france/",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000024",
+      "company_parent": "MBDA",
+      "company_local": "MBDA France",
+      "country_iso2": "FR",
+      "facility_name": "Site du Plessis-Robinson",
+      "address": "1 Avenue Réaumur, 92350 Le Plessis-Robinson, France",
+      "latitude": 48.7819,
+      "longitude": 2.2564,
+      "facility_role": "R&D",
+      "estimated_headcount": 3200,
+      "productions": [
+        {
+          "category": "Ingénierie missilière & Autodirecteurs",
+          "program_name": "FC/ASW / ASTER B1NT / Akeron MP",
+          "technical_description": "Conception systèmes missiles, logiciels de guidage, autodirecteurs RF/IR et simulation"
+        }
+      ],
+      "source_url": "https://www.mbda-systems.com/about-us/mbda-in-france/",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000025",
+      "company_parent": "MBDA",
+      "company_local": "MBDA UK Ltd",
+      "country_iso2": "GB",
+      "facility_name": "Site de Stevenage (Six Hills Way)",
+      "address": "Six Hills Way, Stevenage SG1 2DA, Royaume-Uni",
+      "latitude": 51.8981,
+      "longitude": -0.2036,
+      "facility_role": "R&D",
+      "estimated_headcount": 2800,
+      "productions": [
+        {
+          "category": "Missiles air-air & Défense navale",
+          "program_name": "Meteor / Sea Ceptor (CAMM) / Brimstone",
+          "technical_description": "Architecture système, guidage et électronique embarquée pour missiles européens"
+        }
+      ],
+      "source_url": "https://www.mbda-systems.com/about-us/mbda-in-the-uk/",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000026",
+      "company_parent": "MBDA",
+      "company_local": "MBDA Deutschland GmbH",
+      "country_iso2": "DE",
+      "facility_name": "Site de Schrobenhausen",
+      "address": "Hagenauer Forst 27, 86529 Schrobenhausen, Allemagne",
+      "latitude": 48.5542,
+      "longitude": 11.2789,
+      "facility_role": "Munitions / Énergétique",
+      "estimated_headcount": 1300,
+      "productions": [
+        {
+          "category": "Missiles de croisière & Défense aérienne",
+          "program_name": "TAURUS KEPD 350 / Patriot GEM-T / Enforcer",
+          "technical_description": "Intégration de missiles de croisière, têtes militaires et nouvelle ligne européenne Patriot"
+        }
+      ],
+      "source_url": "https://www.mbda-deutschland.de/",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000027",
+      "company_parent": "MBDA",
+      "company_local": "MBDA Italia S.p.A.",
+      "country_iso2": "IT",
+      "facility_name": "Site de Bacoli-Fusaro",
+      "address": "Via Fusaro 267, 80070 Bacoli (NA), Italie",
+      "latitude": 40.8225,
+      "longitude": 14.0608,
+      "facility_role": "Sous-ensemble critique",
+      "estimated_headcount": 650,
+      "productions": [
+        {
+          "category": "Autodirecteurs RF & Systèmes navals",
+          "program_name": "CAMM-ER / Teseo Mk2/E / ASTER",
+          "technical_description": "Production d'autodirecteurs radar actifs et assemblage de missiles antinavires et sol-air"
+        }
+      ],
+      "source_url": "https://www.mbda-systems.com/about-us/mbda-in-italy/",
+      "confidence_score": 0.95
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000028",
+      "company_parent": "BAE Systems",
+      "company_local": "BAE Systems Air",
+      "country_iso2": "GB",
+      "facility_name": "Site de Warton",
+      "address": "Warton Aerodrome, Preston PR4 1AX, Royaume-Uni",
+      "latitude": 53.7451,
+      "longitude": -2.8831,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 5500,
+      "productions": [
+        {
+          "category": "Avions de combat",
+          "program_name": "Eurofighter Typhoon / GCAP Tempest",
+          "technical_description": "Assemblage final Eurofighter, essais en vol et développement du démonstrateur GCAP"
+        }
+      ],
+      "source_url": "https://www.baesystems.com/en/our-company/our-businesses/air",
+      "confidence_score": 0.99
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000029",
+      "company_parent": "BAE Systems",
+      "company_local": "BAE Systems Submarines",
+      "country_iso2": "GB",
+      "facility_name": "Chantier de Barrow-in-Furness",
+      "address": "Bridge Road, Barrow-in-Furness LA14 1AF, Royaume-Uni",
+      "latitude": 54.1069,
+      "longitude": -3.2356,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 11000,
+      "productions": [
+        {
+          "category": "Sous-marins à propulsion nucléaire",
+          "program_name": "Classe Astute / Classe Dreadnought / SSN-AUKUS",
+          "technical_description": "Construction et intégration complète de tous les sous-marins nucléaires de la Royal Navy"
+        }
+      ],
+      "source_url": "https://www.baesystems.com/en/our-company/our-businesses/submarines",
+      "confidence_score": 0.99
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000030",
+      "company_parent": "BAE Systems",
+      "company_local": "BAE Systems Maritime - Naval Ships",
+      "country_iso2": "GB",
+      "facility_name": "Chantier de Glasgow (Govan & Scotstoun)",
+      "address": "1048 Govan Road, Glasgow G51 4XP, Royaume-Uni",
+      "latitude": 55.8647,
+      "longitude": -4.3164,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 4000,
+      "productions": [
+        {
+          "category": "Frégates anti-sous-marines",
+          "program_name": "Type 26 City-class",
+          "technical_description": "Construction modulaire, assemblage et essais en mer des frégates Type 26"
+        }
+      ],
+      "source_url": "https://www.baesystems.com/en/our-company/our-businesses/maritime",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000031",
+      "company_parent": "BAE Systems",
+      "company_local": "BAE Systems Hägglunds AB",
+      "country_iso2": "SE",
+      "facility_name": "Site d'Örnsköldsvik",
+      "address": "Björnavägen 41, 891 82 Örnsköldsvik, Suède",
+      "latitude": 63.2981,
+      "longitude": 18.7058,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 1900,
+      "productions": [
+        {
+          "category": "Véhicules de combat d'infanterie chenillés",
+          "program_name": "CV90 / BvS10 Beowulf",
+          "technical_description": "Production et assemblage final des blindés CV90 et véhicules articulés tout-terrain BvS10"
+        }
+      ],
+      "source_url": "https://www.baesystems.com/en/product/cv90",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000032",
+      "company_parent": "BAE Systems",
+      "company_local": "BAE Systems Bofors AB",
+      "country_iso2": "SE",
+      "facility_name": "Site de Karlskoga (Bofors)",
+      "address": "Björkborn, 691 80 Karlskoga, Suède",
+      "latitude": 59.3361,
+      "longitude": 14.5342,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 750,
+      "productions": [
+        {
+          "category": "Artillerie & Canons navals",
+          "program_name": "Archer 155mm / Bofors 40Mk4 / 57Mk3 / BONUS",
+          "technical_description": "Systèmes d'artillerie automatisés Archer, tourelles navales et munitions guidées"
+        }
+      ],
+      "source_url": "https://www.baesystems.com/en/product/archer-mobile-howitzer",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000033",
+      "company_parent": "Leonardo",
+      "company_local": "Leonardo Helicopters",
+      "country_iso2": "IT",
+      "facility_name": "Site de Vergiate",
+      "address": "Via Roma 51, 21029 Vergiate (VA), Italie",
+      "latitude": 45.7219,
+      "longitude": 8.6989,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 2500,
+      "productions": [
+        {
+          "category": "Hélicoptères militaires et duaux",
+          "program_name": "AW139 / AW149 / AW249 Fenice",
+          "technical_description": "Ligne d'assemblage final d'hélicoptères de manœuvre et d'exploration-escorte AW249"
+        }
+      ],
+      "source_url": "https://www.leonardo.com/en/business/helicopters",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000034",
+      "company_parent": "Leonardo",
+      "company_local": "Leonardo Aircraft",
+      "country_iso2": "IT",
+      "facility_name": "Site de Turin-Caselle",
+      "address": "Strada Malanghero, 10072 Caselle Torinese (TO), Italie",
+      "latitude": 45.1972,
+      "longitude": 7.6486,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 3200,
+      "productions": [
+        {
+          "category": "Aviation de combat & Transport tactique",
+          "program_name": "Eurofighter Typhoon / C-27J Spartan / GCAP",
+          "technical_description": "Assemblage final Eurofighter italien, avions C-27J et ingénierie GCAP"
+        }
+      ],
+      "source_url": "https://www.leonardo.com/en/business/aircraft",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000035",
+      "company_parent": "Leonardo",
+      "company_local": "Leonardo Defence Systems",
+      "country_iso2": "IT",
+      "facility_name": "Site de La Spezia (ex-OTO Melara)",
+      "address": "Via Valdilocchi 15, 19136 La Spezia, Italie",
+      "latitude": 44.1086,
+      "longitude": 9.8511,
+      "facility_role": "Sous-ensemble critique",
+      "estimated_headcount": 1100,
+      "productions": [
+        {
+          "category": "Artillerie navale & Tourelles blindées",
+          "program_name": "OTO 76/62 Super Rapid / 127/64 LW / Vulcano",
+          "technical_description": "Fabrication des canons navals 76 mm et 127 mm, tourelles HITFACT et munitions guidées Vulcano"
+        }
+      ],
+      "source_url": "https://www.leonardo.com/en/business/electronics",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000036",
+      "company_parent": "Leonardo",
+      "company_local": "Leonardo UK Ltd",
+      "country_iso2": "GB",
+      "facility_name": "Site de Yeovil",
+      "address": "Lysander Road, Yeovil BA20 2YB, Royaume-Uni",
+      "latitude": 50.9394,
+      "longitude": -2.6586,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 3000,
+      "productions": [
+        {
+          "category": "Hélicoptères navals et tactiques",
+          "program_name": "AW101 Merlin / AW159 Wildcat",
+          "technical_description": "Assemblage final, pales composites et soutien MCO des hélicoptères de la Royal Navy"
+        }
+      ],
+      "source_url": "https://uk.leonardo.com/en/home",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000037",
+      "company_parent": "Leonardo",
+      "company_local": "PZL-Świdnik S.A. (Leonardo)",
+      "country_iso2": "PL",
+      "facility_name": "Site de Świdnik",
+      "address": "Al. Lotników Polskich 1, 21-045 Świdnik, Pologne",
+      "latitude": 51.2314,
+      "longitude": 22.6889,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 2800,
+      "productions": [
+        {
+          "category": "Hélicoptères & Aérostructures",
+          "program_name": "AW149 Pologne / W-3 Sokół",
+          "technical_description": "Ligne d'assemblage des hélicoptères AW149 pour l'armée polonaise et fuselages composites"
+        }
+      ],
+      "source_url": "https://www.pzlswidnik.pl/en/home",
+      "confidence_score": 0.96
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000038",
+      "company_parent": "Rheinmetall",
+      "company_local": "Rheinmetall Waffe Munition GmbH",
+      "country_iso2": "DE",
+      "facility_name": "Site d'Unterlüß",
+      "address": "Heinrich-Ehrhardt-Straße 2, 29345 Südheide (Unterlüß), Allemagne",
+      "latitude": 52.8386,
+      "longitude": 10.2969,
+      "facility_role": "Munitions / Énergétique",
+      "estimated_headcount": 2800,
+      "productions": [
+        {
+          "category": "Munitions d'artillerie & Blindés",
+          "program_name": "155mm Assegai / KF41 Lynx / Puma / Canon L55A1",
+          "technical_description": "Usine d'obus 155 mm haute cadence (Werk Niedersachsen), canons lisses 120 mm et intégration Puma/Lynx"
+        }
+      ],
+      "source_url": "https://www.rheinmetall.com/en/company/subsidiaries/rheinmetall-waffe-munition",
+      "confidence_score": 0.99
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000039",
+      "company_parent": "Rheinmetall",
+      "company_local": "Rheinmetall Landsysteme GmbH",
+      "country_iso2": "DE",
+      "facility_name": "Site de Kassel",
+      "address": "Henschelplatz 1, 34127 Kassel, Allemagne",
+      "latitude": 51.3264,
+      "longitude": 9.4864,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 1500,
+      "productions": [
+        {
+          "category": "Véhicules blindés tactiques",
+          "program_name": "Boxer / Fuchs Evolution / Keiler NG",
+          "technical_description": "Assemblage final de blindés à roues 8x8, véhicules de génie et modernisation de flottes"
+        }
+      ],
+      "source_url": "https://www.rheinmetall.com/en",
+      "confidence_score": 0.96
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000040",
+      "company_parent": "Rheinmetall",
+      "company_local": "Rheinmetall Expal Munitions S.A.U.",
+      "country_iso2": "ES",
+      "facility_name": "Site de Trubia (Asturies)",
+      "address": "Fábrica de Armas de Trubia, 33100 Oviedo, Espagne",
+      "latitude": 43.3461,
+      "longitude": -5.9739,
+      "facility_role": "Munitions / Énergétique",
+      "estimated_headcount": 450,
+      "productions": [
+        {
+          "category": "Corps d'obus & Poudres propulsives",
+          "program_name": "155mm ER02A1 / Mortier 120mm",
+          "technical_description": "Forge à chaud de corps d'obus gros calibre et composants pyrotechniques"
+        }
+      ],
+      "source_url": "https://www.rheinmetall.com/en/company/subsidiaries/rheinmetall-expal-munitions",
+      "confidence_score": 0.96
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000041",
+      "company_parent": "Rheinmetall",
+      "company_local": "Rheinmetall BAE Systems Land (RBSL)",
+      "country_iso2": "GB",
+      "facility_name": "Site de Telford",
+      "address": "Hadley Castle Works, Telford TF1 6QW, Royaume-Uni",
+      "latitude": 52.7058,
+      "longitude": -2.4736,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 800,
+      "productions": [
+        {
+          "category": "Chars lourds & Blindés à roues",
+          "program_name": "Challenger 3 / Boxer UK",
+          "technical_description": "Intégration des tourelles numériques 120 mm Challenger 3 et production britannique du Boxer"
+        }
+      ],
+      "source_url": "https://rbsl.com/",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000042",
+      "company_parent": "Indra",
+      "company_local": "Indra Sistemas S.A.",
+      "country_iso2": "ES",
+      "facility_name": "Site de San Fernando de Henares",
+      "address": "Ctra. de Loeches 9, 28850 Torrejón de Ardoz / San Fernando, Madrid, Espagne",
+      "latitude": 40.4436,
+      "longitude": -3.4892,
+      "facility_role": "Sous-ensemble critique",
+      "estimated_headcount": 2200,
+      "productions": [
+        {
+          "category": "Radars 3D & Guerre électronique",
+          "program_name": "LANZA LTR-25 / Eurofighter CAPTOR-E / FCAS Sensors",
+          "technical_description": "Fabrication et essais en chambre anéchoïque de radars tactiques 3D, systèmes IFF et guerre électronique"
+        }
+      ],
+      "source_url": "https://www.indracompany.com/en/defence-and-security",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000043",
+      "company_parent": "Indra",
+      "company_local": "Indra Sistemas S.A.",
+      "country_iso2": "ES",
+      "facility_name": "Site d'Aranjuez",
+      "address": "Calle de Joaquín Rodrigo 11, 28300 Aranjuez, Madrid, Espagne",
+      "latitude": 40.0297,
+      "longitude": -3.6111,
+      "facility_role": "R&D",
+      "estimated_headcount": 950,
+      "productions": [
+        {
+          "category": "Électronique de défense & Systèmes C4ISR",
+          "program_name": "VCR 8x8 Dragón / Frégate F-110",
+          "technical_description": "Production électronique durcie, calculateurs de mission et systèmes de guerre électronique navale"
+        }
+      ],
+      "source_url": "https://www.indracompany.com/en/defence-and-security",
+      "confidence_score": 0.95
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000044",
+      "company_parent": "PGZ (Polska Grupa Zbrojeniowa)",
+      "company_local": "Huta Stalowa Wola S.A. (HSW)",
+      "country_iso2": "PL",
+      "facility_name": "Usine Huta Stalowa Wola",
+      "address": "ul. Generała Tadeusza Kasprzyckiego 8, 37-450 Stalowa Wola, Pologne",
+      "latitude": 50.5614,
+      "longitude": 22.0672,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 2100,
+      "productions": [
+        {
+          "category": "Artillerie automotrice & Blindés chenillés",
+          "program_name": "AHS Krab 155mm / BWP Borsuk / M120 Rak",
+          "technical_description": "Fabrication des obusiers automoteurs Krab, véhicules de combat d'infanterie amphibies Borsuk et mortiers Rak"
+        }
+      ],
+      "source_url": "https://www.hsw.pl/en/",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000045",
+      "company_parent": "PGZ (Polska Grupa Zbrojeniowa)",
+      "company_local": "MESKO S.A.",
+      "country_iso2": "PL",
+      "facility_name": "Site de Skarżysko-Kamienna",
+      "address": "ul. Legionów 122, 26-111 Skarżysko-Kamienna, Pologne",
+      "latitude": 51.1061,
+      "longitude": 20.8961,
+      "facility_role": "Munitions / Énergétique",
+      "estimated_headcount": 2600,
+      "productions": [
+        {
+          "category": "Missiles portables & Munitions",
+          "program_name": "PPZR Piorun / Munitions 155mm & 120mm",
+          "technical_description": "Production des missiles antiaériens MANPADS Piorun, roquettes et munitions d'artillerie"
+        }
+      ],
+      "source_url": "https://www.mesko.com.pl/en/",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000046",
+      "company_parent": "PGZ (Polska Grupa Zbrojeniowa)",
+      "company_local": "PGZ Stocznia Wojenna Sp. z o.o.",
+      "country_iso2": "PL",
+      "facility_name": "Chantier naval de Gdynia",
+      "address": "ul. inż. Jana Śmidowicza 48, 81-127 Gdynia, Pologne",
+      "latitude": 54.5442,
+      "longitude": 18.5458,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 900,
+      "productions": [
+        {
+          "category": "Frégates & MCO naval",
+          "program_name": "Programme Miecznik (Arrowhead 140)",
+          "technical_description": "Construction des trois frégates polyvalentes Miecznik et maintenance de la marine polonaise"
+        }
+      ],
+      "source_url": "https://pgzsw.com.pl/en/",
+      "confidence_score": 0.97
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000047",
+      "company_parent": "Saab",
+      "company_local": "Saab AB Aeronautics",
+      "country_iso2": "SE",
+      "facility_name": "Site de Linköping",
+      "address": "Bröderna Ugglas gata, 581 88 Linköping, Suède",
+      "latitude": 58.4022,
+      "longitude": 15.6761,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 7200,
+      "productions": [
+        {
+          "category": "Avions de combat & Surveillance aérienne",
+          "program_name": "JAS 39 Gripen E/F / GlobalEye AEW&C",
+          "technical_description": "Conception, assemblage final et essais en vol des chasseurs Gripen E et intégration GlobalEye"
+        }
+      ],
+      "source_url": "https://www.saab.com/about/company-in-brief/locations",
+      "confidence_score": 0.99
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000048",
+      "company_parent": "Saab",
+      "company_local": "Saab Kockums AB",
+      "country_iso2": "SE",
+      "facility_name": "Chantier naval de Karlskrona",
+      "address": "Stumholmen / Varvsgatan, 371 80 Karlskrona, Suède",
+      "latitude": 56.1567,
+      "longitude": 15.5819,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 1300,
+      "productions": [
+        {
+          "category": "Sous-marins AIP & Corvettes furtives",
+          "program_name": "Classe Blekinge (A26) / Classe Visby",
+          "technical_description": "Construction de sous-marins furtifs à propulsion anaérobie Stirling et corvettes composites Visby"
+        }
+      ],
+      "source_url": "https://www.saab.com/products/naval",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000049",
+      "company_parent": "Saab",
+      "company_local": "Saab Surveillance",
+      "country_iso2": "SE",
+      "facility_name": "Site de Göteborg (Kallebäck)",
+      "address": "Solhusgatan 11, 412 76 Göteborg, Suède",
+      "latitude": 57.6858,
+      "longitude": 12.0211,
+      "facility_role": "Sous-ensemble critique",
+      "estimated_headcount": 3000,
+      "productions": [
+        {
+          "category": "Radars AESA & Guerre électronique",
+          "program_name": "Erieye ER / Giraffe 4A / Arthur",
+          "technical_description": "Production de radars de surveillance aérienne aéroportés, radars terrestres et contre-batterie"
+        }
+      ],
+      "source_url": "https://www.saab.com/products/surveillance",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000050",
+      "company_parent": "Saab",
+      "company_local": "Saab Dynamics AB",
+      "country_iso2": "SE",
+      "facility_name": "Site de Karlskoga",
+      "address": "SE-691 80 Karlskoga, Suède",
+      "latitude": 59.3278,
+      "longitude": 14.5194,
+      "facility_role": "Munitions / Énergétique",
+      "estimated_headcount": 1600,
+      "productions": [
+        {
+          "category": "Armes antichars & Missiles",
+          "program_name": "Carl-Gustaf M4 / AT4 / NLAW / RBS 70 NG",
+          "technical_description": "Fabrication haute cadence de lance-roquettes antichars, munitions et systèmes sol-air portables"
+        }
+      ],
+      "source_url": "https://www.saab.com/products/ground-combat",
+      "confidence_score": 0.98
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000051",
+      "company_parent": "Kongsberg",
+      "company_local": "Kongsberg Defence & Aerospace AS",
+      "country_iso2": "NO",
+      "facility_name": "Parc technologique de Kongsberg (Nexus)",
+      "address": "Kirkegårdsveien 45, 3616 Kongsberg, Norvège",
+      "latitude": 59.6542,
+      "longitude": 9.6472,
+      "facility_role": "Assemblage final",
+      "estimated_headcount": 3500,
+      "productions": [
+        {
+          "category": "Missiles antinavires & Défense aérienne",
+          "program_name": "NSM (Naval Strike Missile) / JSM / NASAMS / Protector RWS",
+          "technical_description": "Nouvelle usine automatisée Nexus pour missiles NSM/JSM, centres de conduite de tir NASAMS et tourelleaux téléopérés"
+        }
+      ],
+      "source_url": "https://www.kongsberg.com/kda/",
+      "confidence_score": 0.99
+    },
+    {
+      "facility_id": "10000000-0000-4000-8000-000000000052",
+      "company_parent": "Kongsberg",
+      "company_local": "Kongsberg Discovery AS",
+      "country_iso2": "NO",
+      "facility_name": "Site de Horten",
+      "address": "Strandpromenaden 50, 3183 Horten, Norvège",
+      "latitude": 59.4192,
+      "longitude": 10.4886,
+      "facility_role": "Sous-ensemble critique",
+      "estimated_headcount": 1100,
+      "productions": [
+        {
+          "category": "Drones sous-marins & Sonars",
+          "program_name": "HUGIN Superior AUV / Protection des infrastructures sous-marines",
+          "technical_description": "Véhicules sous-marins autonomes (AUV) grande profondeur, sonars multifaisceaux et acoustique navale"
+        }
+      ],
+      "source_url": "https://www.kongsberg.com/discovery/",
+      "confidence_score": 0.97
+    }
+  ],
+  "regulations": [
+    {
+      "celex_id": "32024R1735",
+      "regulation_code": "NZIA",
+      "regulation_short_name": "Net-Zero Industry Act (NZIA)",
+      "article_ref": "Article 4 & Annexe (Point 4)",
+      "pushed_industry": "Technologies d'électrolyse et piles à combustible (Hydrogène bas-carbone)",
+      "regulatory_mechanism": "Statut de projet stratégique net-zéro ; délais d'octroi de permis plafonnés à 9-12 mois ; critère de résilience dans les enchères publiques",
+      "infrastructure_needs": [
+        "Raccordement électrique haute tension (HTB 225-400 kV)",
+        "Génie civil industriel lourd et dalles haute charge",
+        "Réseaux de transport, compression et stockage d'hydrogène sous pression",
+        "Stations de traitement et déminéralisation d'eau industrielle"
+      ],
+      "eurlex_url": "https://eur-lex.europa.eu/eli/reg/2024/1735/oj"
+    },
+    {
+      "celex_id": "32024R1735",
+      "regulation_code": "NZIA",
+      "regulation_short_name": "Net-Zero Industry Act (NZIA)",
+      "article_ref": "Article 4 & Article 13",
+      "pushed_industry": "Gigafactories de batteries et systèmes de stockage stationnaire (BESS)",
+      "regulatory_mechanism": "Objectif de 40% de capacité manufacturière UE d'ici 2030 ; guichet unique administratif et accès prioritaire aux financements BEI",
+      "infrastructure_needs": [
+        "Salles sèches industrielles à très haute puissance frigorifique",
+        "Postes sources électriques dédiés (>100 MW) et redondance réseau",
+        "Logistique multimodale ferroviaire/fluviale pour matériaux critiques",
+        "Systèmes de sécurité incendie et confinement chimique Seveso"
+      ],
+      "eurlex_url": "https://eur-lex.europa.eu/eli/reg/2024/1735/oj"
+    },
+    {
+      "celex_id": "32024R1735",
+      "regulation_code": "NZIA",
+      "regulation_short_name": "Net-Zero Industry Act (NZIA)",
+      "article_ref": "Article 4 & Annexe (Point 14)",
+      "pushed_industry": "Petits réacteurs modulaires (SMR) & technologies nucléaires avancées",
+      "regulatory_mechanism": "Inclusion dans la liste des technologies net-zéro ; reconnaissance d'intérêt public majeur pour l'accélération des procédures",
+      "infrastructure_needs": [
+        "Génie civil nucléaire parasismique et enceintes de confinement",
+        "Sources froides industrielles et tours aéroréfrigérantes",
+        "Raccordement au réseau de transport THT et réseaux de chaleur industrielle",
+        "Périmètres de sûreté physique et cyber-résilience critique"
+      ],
+      "eurlex_url": "https://eur-lex.europa.eu/eli/reg/2024/1735/oj"
+    },
+    {
+      "celex_id": "32024R1735",
+      "regulation_code": "NZIA",
+      "regulation_short_name": "Net-Zero Industry Act (NZIA)",
+      "article_ref": "Articles 20 à 23",
+      "pushed_industry": "Captage, transport et stockage géologique du carbone (CCUS)",
+      "regulatory_mechanism": "Objectif contraignant de 50 Mt/an de capacité d'injection CO2 d'ici 2030 avec obligation de contribution des producteurs pétroliers/gaziers",
+      "infrastructure_needs": [
+        "Unités industrielles de captage post-combustion et liquéfaction CO2",
+        "Carbogazoducs haute pression et terminaux portuaires d'export CO2",
+        "Plateformes offshore de réinjection et monitoring géophysique",
+        "Alimentation électrique dédiée pour compresseurs cryogéniques"
+      ],
+      "eurlex_url": "https://eur-lex.europa.eu/eli/reg/2024/1735/oj"
+    },
+    {
+      "celex_id": "32023L2413",
+      "regulation_code": "RED III",
+      "regulation_short_name": "Renewable Energy Directive III (RED III)",
+      "article_ref": "Articles 15 quater & 16",
+      "pushed_industry": "Réseaux électriques THT, sous-stations HVDC et éolien offshore",
+      "regulatory_mechanism": "Zones d'accélération des énergies renouvelables (ZAER) ; présomption d'intérêt public majeur ; permis limités à 12-24 mois",
+      "infrastructure_needs": [
+        "Sous-stations électriques HVDC onshore et offshore",
+        "Fabrication de câbles sous-marins et transformateurs de puissance",
+        "Renforcement portuaire (quais lourds pour fondations et nacelles)",
+        "Corridors de lignes aériennes et souterraines THT"
+      ],
+      "eurlex_url": "https://eur-lex.europa.eu/eli/dir/2023/2413/oj"
+    },
+    {
+      "celex_id": "32023L2413",
+      "regulation_code": "RED III",
+      "regulation_short_name": "Renewable Energy Directive III (RED III)",
+      "article_ref": "Articles 22 bis & 25",
+      "pushed_industry": "Carburants de synthèse (e-SAF, e-méthanol) et carburants RFNBO",
+      "regulatory_mechanism": "Quotas contraignants de 42% d'hydrogène RFNBO dans l'industrie d'ici 2030 et mandats d'incorporation aviation/maritime",
+      "infrastructure_needs": [
+        "Unités de synthèse Fischer-Tropsch et réacteurs chimiques modulaires",
+        "Raccordement simultané électricité décarbonée, CO2 biogénique et H2",
+        "Cuves de stockage cryogénique et pipelines portuaires",
+        "Ingénierie procédés et instrumentation ATEX"
+      ],
+      "eurlex_url": "https://eur-lex.europa.eu/eli/dir/2023/2413/oj"
+    },
+    {
+      "celex_id": "32023L1791",
+      "regulation_code": "EED",
+      "regulation_short_name": "Energy Efficiency Directive (EED Refonte)",
+      "article_ref": "Articles 12 & 26",
+      "pushed_industry": "Infrastructures énergétiques pour Data Centers IA & valorisation de chaleur fatale",
+      "regulatory_mechanism": "Obligation de reporting énergétique (>500 kW), analyse coûts-avantages de récupération de chaleur fatale (>1 MW) et indicateurs PUE/WUE",
+      "infrastructure_needs": [
+        "Postes haute tension dédiés (50-200 MW) et groupes de secours bas-carbone",
+        "Boucles de refroidissement liquide (liquid cooling) et échangeurs thermiques",
+        "Raccordement aux réseaux de chaleur urbains ou industriels",
+        "Sécurisation physique, redondance fibre optique et génie civil modulaire"
+      ],
+      "eurlex_url": "https://eur-lex.europa.eu/eli/dir/2023/1791/oj"
+    },
+    {
+      "celex_id": "32024R1252",
+      "regulation_code": "CRMA",
+      "regulation_short_name": "Critical Raw Materials Act (CRMA)",
+      "article_ref": "Articles 5, 6 & 10",
+      "pushed_industry": "Raffinage et recyclage des métaux stratégiques (terres rares, lithium, titane, gallium)",
+      "regulatory_mechanism": "Objectifs UE 2030 : 10% extraction, 40% transformation, 25% recyclage ; Projets Stratégiques avec permis accélérés (15-27 mois)",
+      "infrastructure_needs": [
+        "Usines hydrométallurgiques et fours de raffinage haute température",
+        "Installations de traitement d'effluents en boucle fermée (ZLD)",
+        "Approvisionnement électrique continu à bas coût et stockage réactifs",
+        "Plateformes logistiques sécurisées pour chaînes d'approvisionnement duales (défense/énergie)"
+      ],
+      "eurlex_url": "https://eur-lex.europa.eu/eli/reg/2024/1252/oj"
+    }
+  ],
+  "energy_basins": [
+    {
+      "basin_id": "basin-fr-dunkerque",
+      "name": "Bassin industriel Dunkerque - Vallée de la Batterie",
+      "country_iso2": "FR",
+      "latitude": 51.0343,
+      "longitude": 2.3768,
+      "radius_km": 45,
+      "regulation_codes": ["NZIA", "RED III", "CRMA"],
+      "industries": ["Gigafactories de batteries", "Électrolyseurs H2", "Raccordement HVDC offshore"],
+      "infrastructure_focus": "Postes HTB 400 kV, génie civil portuaire lourd, gazoducs H2/CO2"
+    },
+    {
+      "basin_id": "basin-fr-fos",
+      "name": "Zone industrialo-portuaire de Fos-sur-Mer / Berre",
+      "country_iso2": "FR",
+      "latitude": 43.4381,
+      "longitude": 4.9436,
+      "radius_km": 50,
+      "regulation_codes": ["NZIA", "RED III"],
+      "industries": ["Hydrogène vert", "e-SAF / e-méthanol", "CCUS Méditerranée"],
+      "infrastructure_focus": "Raccordement THT, infrastructures fluides sous pression, terminaux CO2"
+    },
+    {
+      "basin_id": "basin-gb-humber",
+      "name": "Cluster Humber & Teesside Net-Zero",
+      "country_iso2": "GB",
+      "latitude": 54.5742,
+      "longitude": -1.235,
+      "radius_km": 60,
+      "regulation_codes": ["NZIA", "RED III"],
+      "industries": ["CCUS Mer du Nord", "Hydrogène industriel", "Éolien offshore"],
+      "infrastructure_focus": "Carbogazoducs offshore, sous-stations HVDC, quais industriels lourds"
+    },
+    {
+      "basin_id": "basin-de-ruhr",
+      "name": "Bassin Ruhr - Rhin Inférieur (Hydrogène & Data Centers)",
+      "country_iso2": "DE",
+      "latitude": 51.4556,
+      "longitude": 7.0116,
+      "radius_km": 55,
+      "regulation_codes": ["NZIA", "EED", "CRMA"],
+      "industries": ["Backbone H2 (Kernnetz)", "Recyclage métaux critiques", "Data Centers haute densité"],
+      "infrastructure_focus": "Réseau de transport H2, postes HTB redondants, récupération de chaleur fatale"
+    },
+    {
+      "basin_id": "basin-de-bavaria",
+      "name": "Corridor Munich - Ingolstadt (Énergie & Défense)",
+      "country_iso2": "DE",
+      "latitude": 48.55,
+      "longitude": 11.45,
+      "radius_km": 50,
+      "regulation_codes": ["NZIA", "EED"],
+      "industries": ["Stockage batteries stationnaires", "Data Centers IA souverains", "Électrolyse industrielle"],
+      "infrastructure_focus": "Renforcement réseau Sud-Link, refroidissement liquide, sécurisation critique"
+    },
+    {
+      "basin_id": "basin-es-bilbao",
+      "name": "Corridor Basque de l'Hydrogène (Bilbao - Asturies)",
+      "country_iso2": "ES",
+      "latitude": 43.3183,
+      "longitude": -3.025,
+      "radius_km": 60,
+      "regulation_codes": ["NZIA", "RED III"],
+      "industries": ["Électrolyseurs H2", "Carburants de synthèse e-fuels", "Éolien flottant"],
+      "infrastructure_focus": "Terminaux portuaires multi-énergies, sous-stations haute tension"
+    },
+    {
+      "basin_id": "basin-it-po",
+      "name": "Vallée du Pô - Ravenne / Turin (CCUS & Batteries)",
+      "country_iso2": "IT",
+      "latitude": 44.85,
+      "longitude": 10.2,
+      "radius_km": 70,
+      "regulation_codes": ["NZIA", "CRMA", "EED"],
+      "industries": ["Stockage CO2 Adriatique", "Raffinage matériaux batteries", "Data Centers industriels"],
+      "infrastructure_focus": "Pipelines CO2, boucles de chaleur fatale, génie civil industriel"
+    },
+    {
+      "basin_id": "basin-pl-gdansk",
+      "name": "Hub Baltique de Gdańsk - Gdynia (Offshore & SMR)",
+      "country_iso2": "PL",
+      "latitude": 54.44,
+      "longitude": 18.6,
+      "radius_km": 55,
+      "regulation_codes": ["NZIA", "RED III"],
+      "industries": ["Éolien offshore Baltique", "Déploiement SMR nucléaire", "Hydrogène portuaire"],
+      "infrastructure_focus": "Terminaux d'installation offshore, postes THT côtiers, génie civil nucléaire"
+    },
+    {
+      "basin_id": "basin-se-norrbotten",
+      "name": "Pôle Suède Centrale & Sud (Linköping - Karlskrona - Göteborg)",
+      "country_iso2": "SE",
+      "latitude": 58.0,
+      "longitude": 14.5,
+      "radius_km": 75,
+      "regulation_codes": ["NZIA", "CRMA", "EED"],
+      "industries": ["SMR & électrification industrielle", "Raffinage métaux critiques", "Data Centers décarbonés"],
+      "infrastructure_focus": "Interconnexions THT nordiques, récupération chaleur urbaine, stockage batteries"
+    },
+    {
+      "basin_id": "basin-no-grenland",
+      "name": "Cluster Grenland - Oslofjord (CCUS Longship & H2)",
+      "country_iso2": "NO",
+      "latitude": 59.1312,
+      "longitude": 9.6561,
+      "radius_km": 60,
+      "regulation_codes": ["NZIA", "RED III", "CRMA"],
+      "industries": ["Captage et liquéfaction CO2 (Brevik)", "Hydrogène maritime", "Matériaux d'anode"],
+      "infrastructure_focus": "Terminaux d'expédition CO2, raccordements hydroélectriques HTB, logistique maritime"
+    }
+  ]
+}
