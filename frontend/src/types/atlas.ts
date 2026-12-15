@@ -139,6 +139,90 @@ export interface GridLineFeatureCollection {
   features: GridLineFeature[];
 }
 
+export type StrategicAssetCategory =
+  | 'Gigafactory Batteries'
+  | 'Électrolyseur H2'
+  | 'Nucléaire / SMR'
+  | 'Data Center IA'
+  | 'CRMA / Chimie ASAP';
+
+export interface StrategicAssetProperties {
+  asset_id: string;
+  name: string;
+  category: StrategicAssetCategory;
+  country_iso2: string;
+  operator: string;
+  capacity_label: string;
+  power_demand_mw: number;
+  status: string;
+  commissioning_year: string;
+  eu_funding_program: string;
+  eu_funding_eur_m: number | null;
+  description: string;
+  source_url: string;
+}
+
+export interface StrategicAssetFeature {
+  type: 'Feature';
+  geometry: GeoJSONPoint;
+  properties: StrategicAssetProperties;
+}
+
+export interface StrategicAssetFeatureCollection {
+  type: 'FeatureCollection';
+  features: StrategicAssetFeature[];
+}
+
+export interface FundingProgramStat {
+  program: string;
+  projects_count: number;
+  total_budget_eur_m: number;
+  focus: string;
+}
+
+export interface TimelineMilestone {
+  id: string;
+  year: number;
+  year_label: string;
+  name: string;
+  kind: 'Réseau THT / HVDC' | 'Actif Critique / CRMA';
+  category: string;
+  countries: string[];
+  capacity_label: string;
+  budget_eur_m: number | null;
+  funding_program: string;
+  source_url: string;
+}
+
+export interface CountryMatrixRow {
+  country_iso2: string;
+  bitd_sites: number;
+  grid_projects: number;
+  grid_capacity_mw: number;
+  strategic_assets: number;
+  power_demand_mw: number;
+}
+
+export interface DashboardSummary {
+  total_bitd_sites: number;
+  total_grid_projects: number;
+  total_grid_capacity_gw: number;
+  total_grid_budget_eur_b: number;
+  total_strategic_assets: number;
+  total_asset_power_demand_gw: number;
+  funding_programs: FundingProgramStat[];
+  timeline: TimelineMilestone[];
+  country_matrix: CountryMatrixRow[];
+}
+
+export const ASSET_CATEGORY_COLORS: Record<StrategicAssetCategory, string> = {
+  'Gigafactory Batteries': '#16a34a',
+  'Électrolyseur H2': '#06b6d4',
+  'Nucléaire / SMR': '#eab308',
+  'Data Center IA': '#9333ea',
+  'CRMA / Chimie ASAP': '#e11d48',
+};
+
 export const COUNTRY_LABELS: Record<string, string> = {
   FR: 'France',
   GB: 'Royaume-Uni',
@@ -148,6 +232,38 @@ export const COUNTRY_LABELS: Record<string, string> = {
   PL: 'Pologne',
   SE: 'Suède',
   NO: 'Norvège',
+};
+
+export const EUROPEAN_COUNTRY_LABELS: Record<string, string> = {
+  AT: 'Autriche',
+  BE: 'Belgique',
+  BG: 'Bulgarie',
+  CH: 'Suisse',
+  CY: 'Chypre',
+  CZ: 'Tchéquie',
+  DE: 'Allemagne',
+  DK: 'Danemark',
+  EE: 'Estonie',
+  ES: 'Espagne',
+  FI: 'Finlande',
+  FR: 'France',
+  GB: 'Royaume-Uni',
+  GR: 'Grèce',
+  HR: 'Croatie',
+  HU: 'Hongrie',
+  IE: 'Irlande',
+  IT: 'Italie',
+  LT: 'Lituanie',
+  LU: 'Luxembourg',
+  LV: 'Lettonie',
+  NL: 'Pays-Bas',
+  NO: 'Norvège',
+  PL: 'Pologne',
+  PT: 'Portugal',
+  RO: 'Roumanie',
+  SE: 'Suède',
+  SI: 'Slovénie',
+  SK: 'Slovaquie',
 };
 
 export const DEFAULT_COMPANY_COLORS: Record<string, string> = {
