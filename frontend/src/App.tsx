@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  BarChart3,
   BookOpen,
   Database,
   Globe2,
@@ -7,6 +8,7 @@ import {
   Shield,
   Zap,
 } from 'lucide-react';
+import { DashboardTab } from './components/DashboardTab';
 import { EuRegulationTab } from './components/EuRegulationTab';
 import { FacilityDrawer } from './components/FacilityDrawer';
 import { FilterSidebar } from './components/FilterSidebar';
@@ -15,16 +17,18 @@ import { PowerGridTab } from './components/PowerGridTab';
 import {
   AtlasMetadata,
   DEFAULT_COMPANY_COLORS,
+  DashboardSummary,
   EnergyBasinFeatureCollection,
   EurlexRefreshResult,
   FacilityFeature,
   FacilityFeatureCollection,
   GridLineFeatureCollection,
   RegulationIndustry,
+  StrategicAssetFeatureCollection,
   SynergyMatch,
 } from './types/atlas';
 
-type ActiveTab = 'map' | 'regulations' | 'grid';
+type ActiveTab = 'map' | 'regulations' | 'grid' | 'dashboard';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
 
@@ -60,6 +64,11 @@ export const App: React.FC = () => {
     type: 'FeatureCollection',
     features: [],
   });
+  const [strategicAssets, setStrategicAssets] = useState<StrategicAssetFeatureCollection>({
+    type: 'FeatureCollection',
+    features: [],
+  });
+  const [dashboardSummary, setDashboardSummary] = useState<DashboardSummary | null>(null);
 
   // État des filtres BITD (filtrage client instantané <10ms pour réactivité carte <100ms)
   const [selectedCompanies, setSelectedCompanies] = useState<Set<string>>(new Set());
@@ -67,8 +76,12 @@ export const App: React.FC = () => {
   const [selectedRoles, setSelectedRoles] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Calque bassins énergétiques UE & sélection usine
+  // Calques stratégiques multi-couches sur la carte unifiée
   const [showEnergyBasins, setShowEnergyBasins] = useState<boolean>(false);
+  const [showPowerGrid, setShowPowerGrid] = useState<boolean>(false);
+  const [showSubstations, setShowSubstations] = useState<boolean>(false);
+  const [showGridProjects, setShowGridProjects] = useState<boolean>(false);
+  const [showStrategicAssets, setShowStrategicAssets] = useState<boolean>(false);
   const [basinRegFilter, setBasinRegFilter] = useState<string>('ALL');
   const [selectedFacility, setSelectedFacility] = useState<FacilityFeature | null>(null);
 
@@ -79,14 +92,17 @@ export const App: React.FC = () => {
       setLoading(true);
       setError(null);
       try {
-        const [metaRes, facRes, regRes, basinRes, synRes, gridRes] = await Promise.all([
-          fetch(`${API_BASE}/api/v1/metadata`),
-          fetch(`${API_BASE}/api/v1/facilities/geojson`),
-          fetch(`${API_BASE}/api/v1/regulations/industries`),
-          fetch(`${API_BASE}/api/v1/regulations/basins/geojson`),
-          fetch(`${API_BASE}/api/v1/synergies?max_distance_km=150`),
-          fetch(`${API_BASE}/api/v1/grid/lines/geojson`),
-        ]);
+        const [metaRes, facRes, regRes, basinRes, synRes, gridRes, assetsRes, dashRes] =
+          await Promise.all([
+            fetch(`${API_BASE}/api/v1/metadata`),
+            fetch(`${API_BASE}/api/v1/facilities/geojson`),
+            fetch(`${API_BASE}/api/v1/regulations/industries`),
+            fetch(`${API_BASE}/api/v1/regulations/basins/geojson`),
+            fetch(`${API_BASE}/api/v1/synergies?max_distance_km=150`),
+            fetch(`${API_BASE}/api/v1/grid/lines/geojson`),
+            fetch(`${API_BASE}/api/v1/assets/geojson`),
+            fetch(`${API_BASE}/api/v1/dashboard/summary`),
+          ]);
 
         if (!metaRes.ok || !facRes.ok || !regRes.ok || !basinRes.ok) {
           throw new Error(
@@ -94,13 +110,24 @@ export const App: React.FC = () => {
           );
         }
 
-        const [metaData, facData, regData, basinData, synData, gridData]: [
+        const [
+          metaData,
+          facData,
+          regData,
+          basinData,
+          synData,
+          gridData,
+          assetsData,
+          dashData,
+        ]: [
           AtlasMetadata,
           FacilityFeatureCollection,
           RegulationIndustry[],
           EnergyBasinFeatureCollection,
           SynergyMatch[],
           GridLineFeatureCollection,
+          StrategicAssetFeatureCollection,
+          DashboardSummary | null,
         ] = await Promise.all([
           metaRes.json(),
           facRes.json(),
@@ -110,6 +137,10 @@ export const App: React.FC = () => {
           gridRes.ok
             ? gridRes.json()
             : Promise.resolve({ type: 'FeatureCollection', features: [] }),
+          assetsRes.ok
+            ? assetsRes.json()
+            : Promise.resolve({ type: 'FeatureCollection', features: [] }),
+          dashRes.ok ? dashRes.json() : Promise.resolve(null),
         ]);
 
         if (cancelled) return;
@@ -120,6 +151,8 @@ export const App: React.FC = () => {
         setAllBasins(basinData);
         setSynergies(synData);
         setGridLines(gridData);
+        setStrategicAssets(assetsData);
+        setDashboardSummary(dashData);
 
         setSelectedCompanies(new Set(metaData.companies.map((c) => c.name)));
         setSelectedCountries(new Set(metaData.countries));
@@ -352,6 +385,18 @@ export const App: React.FC = () => {
             <Zap className="h-3.5 w-3.5" />
             Réseaux THT / HT ({gridLines.features.length})
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('dashboard')}
+            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+              activeTab === 'dashboard'
+                ? 'bg-indigo-600 text-white shadow'
+                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+            }`}
+          >
+            <BarChart3 className="h-3.5 w-3.5" />
+            Dashboard &amp; UE
+          </button>
         </nav>
 
         {/* Indicateur statut backend */}
@@ -403,6 +448,14 @@ export const App: React.FC = () => {
               onSearchChange={setSearchQuery}
               showEnergyBasins={showEnergyBasins}
               onToggleEnergyBasins={() => setShowEnergyBasins((v) => !v)}
+              showPowerGrid={showPowerGrid}
+              onTogglePowerGrid={() => setShowPowerGrid((v) => !v)}
+              showSubstations={showSubstations}
+              onToggleSubstations={() => setShowSubstations((v) => !v)}
+              showGridProjects={showGridProjects}
+              onToggleGridProjects={() => setShowGridProjects((v) => !v)}
+              showStrategicAssets={showStrategicAssets}
+              onToggleStrategicAssets={() => setShowStrategicAssets((v) => !v)}
               displayedCount={filteredFacilities.features.length}
               totalCount={allFacilities.features.length}
               onResetFilters={handleResetFilters}
@@ -414,7 +467,13 @@ export const App: React.FC = () => {
               <MapCanvas
                 facilities={filteredFacilities}
                 energyBasins={filteredBasins}
+                gridProjects={gridLines}
+                strategicAssets={strategicAssets}
                 showEnergyBasins={showEnergyBasins}
+                showPowerGrid={showPowerGrid}
+                showSubstations={showSubstations}
+                showGridProjects={showGridProjects}
+                showStrategicAssets={showStrategicAssets}
                 companyColors={companyColors}
                 selectedFacilityId={selectedFacility?.properties.facility_id ?? null}
                 onSelectFacility={(fac) => setSelectedFacility(fac)}
@@ -439,8 +498,10 @@ export const App: React.FC = () => {
             onRefreshEurlex={handleRefreshEurlex}
             onOpenBasinsOnMap={handleOpenBasinsOnMap}
           />
-        ) : (
+        ) : activeTab === 'grid' ? (
           <PowerGridTab gridLines={gridLines} />
+        ) : (
+          <DashboardTab summary={dashboardSummary} />
         )}
       </main>
     </div>
