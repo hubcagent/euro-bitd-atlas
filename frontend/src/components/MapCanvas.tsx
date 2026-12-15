@@ -180,17 +180,27 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
         id: 'unified-oim-substations',
         type: 'circle',
         source: 'openinframap-unified',
-        'source-layer': 'power_substation',
-        filter: ['>=', voltageExpr, 200],
+        'source-layer': 'power_substation_point',
+        filter: [
+          'any',
+          ['>=', voltageExpr, 200],
+          ['==', ['get', 'substation'], 'transmission'],
+          ['!', ['has', 'voltage']],
+        ],
         layout: {
           visibility: t.showSubstations ? 'visible' : 'none',
         },
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 2.5, 8, 4.5, 12, 7],
-          'circle-color': '#f59e0b',
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 2.5, 6, 4, 10, 6, 13, 8],
+          'circle-color': [
+            'case',
+            ['>=', voltageExpr, 380],
+            '#d97706',
+            '#f59e0b',
+          ],
           'circle-stroke-color': '#78350f',
-          'circle-stroke-width': 1,
-          'circle-opacity': 0.85,
+          'circle-stroke-width': 1.2,
+          'circle-opacity': 0.9,
         },
       });
 
@@ -337,6 +347,57 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
         if (!facilityId) return;
         const fullFeature = facilitiesMapRef.current.get(facilityId);
         if (fullFeature) onSelectFacilityRef.current(fullFeature);
+      });
+
+      // Infobulle au survol des projets de lignes électriques THT/HVDC (comme sur l'onglet Réseaux)
+      map.on('mousemove', 'unified-grid-projects-lines', (e) => {
+        const bitdHits = map.queryRenderedFeatures(e.point, {
+          layers: ['bitd-facilities-points'],
+        });
+        if (bitdHits.length > 0) return;
+        map.getCanvas().style.cursor = 'pointer';
+        const props = e.features?.[0]?.properties;
+        if (!props) return;
+        hoverPopup
+          .setLngLat(e.lngLat)
+          .setHTML(
+            `<div class="max-w-[260px] text-xs">
+              <div class="font-bold text-slate-900">${props.name ?? ''}</div>
+              <div class="mt-0.5 text-[11px] font-semibold text-blue-700">${props.voltage_kv ?? ''} &bull; ${props.capacity_mw ?? ''} MW</div>
+              <div class="text-[11px] text-slate-600">${props.status ?? ''} (${props.commissioning_year ?? ''})</div>
+              <div class="text-[10px] font-medium text-slate-500">${props.sponsor_label ?? ''}</div>
+            </div>`
+          )
+          .addTo(map);
+      });
+
+      map.on('mouseleave', 'unified-grid-projects-lines', () => {
+        map.getCanvas().style.cursor = '';
+        hoverPopup.remove();
+      });
+
+      // Infobulle au survol des sous-stations THT (OpenInfraMap)
+      map.on('mouseenter', 'unified-oim-substations', (e) => {
+        map.getCanvas().style.cursor = 'pointer';
+        const props = e.features?.[0]?.properties ?? {};
+        const name = props.name || 'Sous-station THT / HT';
+        const voltage = props.voltage ? `${props.voltage} kV` : 'Poste de transformation';
+        const operator = props.operator ? ` &bull; ${props.operator}` : '';
+        hoverPopup
+          .setLngLat(e.lngLat)
+          .setHTML(
+            `<div class="max-w-[230px] text-xs">
+              <div class="font-bold text-amber-900">${name}</div>
+              <div class="mt-0.5 text-[11px] font-semibold text-amber-700">${voltage}${operator}</div>
+              <div class="text-[10px] text-slate-400">OpenInfrastructureMap</div>
+            </div>`
+          )
+          .addTo(map);
+      });
+
+      map.on('mouseleave', 'unified-oim-substations', () => {
+        map.getCanvas().style.cursor = '';
+        hoverPopup.remove();
       });
 
       // Popup au clic sur un Actif Critique / CRMA
