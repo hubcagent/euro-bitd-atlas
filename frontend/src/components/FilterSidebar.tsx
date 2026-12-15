@@ -28,6 +28,14 @@ interface FilterSidebarProps {
   onSearchChange: (value: string) => void;
   showEnergyBasins: boolean;
   onToggleEnergyBasins: () => void;
+  showPowerGrid: boolean;
+  onTogglePowerGrid: () => void;
+  showSubstations: boolean;
+  onToggleSubstations: () => void;
+  showGridProjects: boolean;
+  onToggleGridProjects: () => void;
+  showStrategicAssets: boolean;
+  onToggleStrategicAssets: () => void;
   displayedCount: number;
   totalCount: number;
   onResetFilters: () => void;
@@ -51,6 +59,14 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
   onSearchChange,
   showEnergyBasins,
   onToggleEnergyBasins,
+  showPowerGrid,
+  onTogglePowerGrid,
+  showSubstations,
+  onToggleSubstations,
+  showGridProjects,
+  onToggleGridProjects,
+  showStrategicAssets,
+  onToggleStrategicAssets,
   displayedCount,
   totalCount,
   onResetFilters,
@@ -100,26 +116,69 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* Corps scrollable des filtres */}
       <div className="flex-1 space-y-5 overflow-y-auto p-4">
-        {/* Calque Bassins Énergétiques UE */}
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3">
-          <label className="flex cursor-pointer items-start gap-2.5">
-            <input
-              type="checkbox"
-              checked={showEnergyBasins}
-              onChange={onToggleEnergyBasins}
-              className="mt-0.5 h-4 w-4 rounded border-emerald-400 text-emerald-600 focus:ring-emerald-500"
-            />
-            <div className="flex-1">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-900">
-                <Layers className="h-3.5 w-3.5 text-emerald-700" />
-                <span>Bassins énergétiques UE</span>
-              </div>
-              <p className="mt-0.5 text-[11px] leading-snug text-emerald-800/80">
-                Superposer les pôles NZIA / RED III / CRMA pour visualiser les synergies.
-              </p>
-            </div>
-          </label>
-        </div>
+        {/* Superposition multi-couches stratégiques */}
+        <section className="rounded-xl border border-slate-200 bg-slate-50/90 p-3">
+          <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+            <Layers className="h-3.5 w-3.5 text-emerald-700" />
+            <span>Calques multi-couches</span>
+          </div>
+          <div className="space-y-1.5 text-xs">
+            <label className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 hover:bg-white">
+              <input
+                type="checkbox"
+                checked={showEnergyBasins}
+                onChange={onToggleEnergyBasins}
+                className="h-3.5 w-3.5 rounded border-emerald-400 text-emerald-600"
+              />
+              <span className="h-2.5 w-2.5 rounded-full border border-emerald-600 bg-emerald-400/50" />
+              <span className="font-medium text-slate-800">Bassins énergétiques UE</span>
+            </label>
+
+            <label className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 hover:bg-white">
+              <input
+                type="checkbox"
+                checked={showPowerGrid}
+                onChange={onTogglePowerGrid}
+                className="h-3.5 w-3.5 rounded border-red-400 text-red-600"
+              />
+              <span className="h-0.5 w-3.5 bg-red-600" />
+              <span className="font-medium text-slate-800">Réseau THT/HT (OpenInfraMap)</span>
+            </label>
+
+            <label className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 hover:bg-white">
+              <input
+                type="checkbox"
+                checked={showSubstations}
+                onChange={onToggleSubstations}
+                className="h-3.5 w-3.5 rounded border-amber-400 text-amber-600"
+              />
+              <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />
+              <span className="font-medium text-slate-800">Sous-stations THT (Postes)</span>
+            </label>
+
+            <label className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 hover:bg-white">
+              <input
+                type="checkbox"
+                checked={showGridProjects}
+                onChange={onToggleGridProjects}
+                className="h-3.5 w-3.5 rounded border-blue-400 text-blue-600"
+              />
+              <span className="w-3.5 border-t-2 border-dashed border-blue-600" />
+              <span className="font-medium text-slate-800">Projets THT/HVDC (36)</span>
+            </label>
+
+            <label className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 hover:bg-white">
+              <input
+                type="checkbox"
+                checked={showStrategicAssets}
+                onChange={onToggleStrategicAssets}
+                className="h-3.5 w-3.5 rounded border-purple-400 text-purple-600"
+              />
+              <span className="h-2.5 w-2.5 rotate-45 bg-purple-600" />
+              <span className="font-medium text-slate-800">Actifs Critiques &amp; CRMA/ASAP</span>
+            </label>
+          </div>
+        </section>
 
         {/* Multi-sélection Entreprises BITD */}
         <section>
