@@ -221,22 +221,32 @@ export const PowerGridTab: React.FC<PowerGridTabProps> = ({ gridLines }) => {
         },
       });
 
-      // Sous-stations THT / HT (≥ 200 kV) depuis OpenInfraMap
+      // Sous-stations THT / HT depuis OpenInfraMap (couche ponctuelle power_substation_point)
       map.addLayer({
         id: 'oim-power-substations',
         type: 'circle',
         source: 'openinframap',
-        'source-layer': 'power_substation',
-        filter: ['>=', voltageExpr, 200],
+        'source-layer': 'power_substation_point',
+        filter: [
+          'any',
+          ['>=', voltageExpr, 200],
+          ['==', ['get', 'substation'], 'transmission'],
+          ['!', ['has', 'voltage']],
+        ],
         layout: {
           visibility: 'none',
         },
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 2.5, 8, 4.5, 12, 7],
-          'circle-color': '#f59e0b',
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 2.5, 6, 4, 10, 6, 13, 8],
+          'circle-color': [
+            'case',
+            ['>=', voltageExpr, 380],
+            '#d97706',
+            '#f59e0b',
+          ],
           'circle-stroke-color': '#78350f',
-          'circle-stroke-width': 1,
-          'circle-opacity': 0.88,
+          'circle-stroke-width': 1.2,
+          'circle-opacity': 0.9,
         },
       });
 
@@ -327,6 +337,30 @@ export const PowerGridTab: React.FC<PowerGridTabProps> = ({ gridLines }) => {
       map.on('click', 'planned-project-lines', (e) => {
         const id = e.features?.[0]?.properties?.line_id as string | undefined;
         if (id) setSelectedLineId(id);
+      });
+
+      // Infobulle au survol des sous-stations THT
+      map.on('mouseenter', 'oim-power-substations', (e) => {
+        map.getCanvas().style.cursor = 'pointer';
+        const props = e.features?.[0]?.properties ?? {};
+        const name = props.name || 'Sous-station THT / HT';
+        const voltage = props.voltage ? `${props.voltage} kV` : 'Poste de transformation';
+        const operator = props.operator ? ` &bull; ${props.operator}` : '';
+        hoverPopup
+          .setLngLat(e.lngLat)
+          .setHTML(
+            `<div class="max-w-[230px] text-xs">
+              <div class="font-bold text-amber-900">${name}</div>
+              <div class="mt-0.5 text-[11px] font-semibold text-amber-700">${voltage}${operator}</div>
+              <div class="text-[10px] text-slate-400">OpenInfrastructureMap</div>
+            </div>`
+          )
+          .addTo(map);
+      });
+
+      map.on('mouseleave', 'oim-power-substations', () => {
+        map.getCanvas().style.cursor = '';
+        hoverPopup.remove();
       });
 
       // Popup au clic sur n'importe quelle ligne réelle en service (OpenInfraMap)
