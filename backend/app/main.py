@@ -21,6 +21,8 @@ from app.models import EnergyBasin, Facility, RegulationIndustry
 from app.schemas import (
     AtlasMetadata,
     CompanyMeta,
+    CountryMatrixRow,
+    DashboardSummary,
     EnergyBasinFeature,
     EnergyBasinFeatureCollection,
     EnergyBasinProperties,
@@ -28,6 +30,7 @@ from app.schemas import (
     FacilityFeature,
     FacilityFeatureCollection,
     FacilityProperties,
+    FundingProgramStat,
     GeoJSONLineString,
     GeoJSONPoint,
     GridLineFeature,
@@ -35,7 +38,11 @@ from app.schemas import (
     GridLineProperties,
     ProductionItem,
     RegulationIndustryOut,
+    StrategicAssetFeature,
+    StrategicAssetFeatureCollection,
+    StrategicAssetProperties,
     SynergyMatch,
+    TimelineMilestone,
 )
 from pipelines.bitd_scraper import load_seed_payload
 from pipelines.eurlex_extractor import fetch_eurlex_metadata
@@ -49,6 +56,7 @@ logger = logging.getLogger("euro_bitd_atlas.api")
 
 SEED_FILE = Path(__file__).resolve().parent.parent / "seed" / "initial_bitd_data.json"
 GRID_SEED_FILE = Path(__file__).resolve().parent.parent / "seed" / "initial_grid_data.json"
+ASSETS_SEED_FILE = Path(__file__).resolve().parent.parent / "seed" / "initial_strategic_assets.json"
 
 # Palette de couleurs distincte et contrastée par maître d'œuvre BITD
 COMPANY_COLORS: dict[str, str] = {
@@ -561,4 +569,236 @@ def get_grid_lines_geojson(
         for item in lines
     ]
     return GridLineFeatureCollection(features=features)
+
+
+def _load_strategic_assets_filtered(
+    category: str | None = None,
+    country: str | None = None,
+    search: str | None = None,
+) -> list[dict]:
+    """Charge et filtre les actifs critiques (Gigafactories, H2, SMR, Data Centers IA, CRMA/ASAP)."""
+    if not ASSETS_SEED_FILE.exists():
+        return []
+    payload = load_seed_payload(ASSETS_SEED_FILE)
+    assets = list(payload.get("strategic_assets", []))
+
+    if category and category.upper() != "ALL":
+        assets = [a for a in assets if a["category"] == category]
+    if country and country.upper() != "ALL":
+        c = country.upper()
+        assets = [a for a in assets if a["country_iso2"] == c]
+    if search and search.strip():
+        q = search.strip().lower()
+        assets = [
+            a
+            for a in assets
+            if q in a["name"].lower()
+            or q in a["operator"].lower()
+            or q in a["description"].lower()
+            or q in a["eu_funding_program"].lower()
+        ]
+    return assets
+
+
+@app.get("/api/v1/assets/geojson", response_model=StrategicAssetFeatureCollection)
+def get_strategic_assets_geojson(
+    category: str | None = Query(default=None),
+    country: str | None = Query(default=None),
+    search: str | None = Query(default=None),
+) -> StrategicAssetFeatureCollection:
+    """Expose les actifs industriels critiques et projets stratégiques CRMA/ASAP en GeoJSON."""
+    assets = _load_strategic_assets_filtered(category, country, search)
+    features = [
+        StrategicAssetFeature(
+            geometry=GeoJSONPoint(coordinates=(float(a["longitude"]), float(a["latitude"]))),
+            properties=StrategicAssetProperties(
+                asset_id=a["asset_id"],
+                name=a["name"],
+                category=a["category"],
+                country_iso2=a["country_iso2"],
+                operator=a["operator"],
+                capacity_label=a["capacity_label"],
+                power_demand_mw=int(a.get("power_demand_mw", 0)),
+                status=a["status"],
+                commissioning_year=str(a["commissioning_year"]),
+                eu_funding_program=a["eu_funding_program"],
+                eu_funding_eur_m=a.get("eu_funding_eur_m"),
+                description=a["description"],
+                source_url=a["source_url"],
+            ),
+        )
+        for a in assets
+    ]
+    return StrategicAssetFeatureCollection(features=features)
+
+
+def _extract_year(raw: str) -> int | None:
+    """Extrait l'année (ex. '2028' ou '2032+') pour la chronologie 2026–2035."""
+    digits = "".join(ch for ch in raw if ch.isdigit())
+    if len(digits) >= 4:
+        return int(digits[:4])
+    return None
+
+
+@app.get("/api/v1/dashboard/summary", response_model=DashboardSummary)
+def get_dashboard_summary(db: Session = Depends(get_db)) -> DashboardSummary:
+    """Agrège les KPIs, financements UE, timeline 2026–2035 et matrice pays."""
+    facilities = list(db.scalars(select(Facility)).all())
+    grid_lines = _load_grid_lines_filtered()
+    assets = _load_strategic_assets_filtered()
+
+    total_grid_mw = sum(int(g.get("capacity_mw", 0)) for g in grid_lines)
+    total_grid_budget_m = sum(int(g.get("estimated_budget_eur_m") or 0) for g in grid_lines)
+    total_asset_mw = sum(int(a.get("power_demand_mw", 0)) for a in assets)
+
+    # Agrégation des programmes de financement européens
+    program_buckets: dict[str, dict] = {
+        "CEF Energy & PCI / PMI (Réseaux UE)": {
+            "count": 0,
+            "budget": 0,
+            "focus": "Interconnexions HVDC / 400 kV transfrontalières et îles énergétiques",
+        },
+        "Plans Nationaux GRT (THT / HVDC)": {
+            "count": 0,
+            "budget": 0,
+            "focus": "Dorsales nationales (SuedLink, EGL, Tyrrhenian, NordSyd, RTE)",
+        },
+        "IPCEI & Innovation Fund (H2 / Batteries)": {
+            "count": 0,
+            "budget": 0,
+            "focus": "Gigafactories, électrolyseurs > 200 MW et acier bas-carbone",
+        },
+        "CRMA & BEI (Métaux Critiques)": {
+            "count": 0,
+            "budget": 0,
+            "focus": "Extraction, raffinage lithium & séparation terres rares",
+        },
+        "UE ASAP / EDIP (Munitions & Chimie BITD)": {
+            "count": 0,
+            "budget": 0,
+            "focus": "Relocalisation poudres propulsives, TNT et montée en cadence 155 mm",
+        },
+    }
+
+    for g in grid_lines:
+        budget = int(g.get("estimated_budget_eur_m") or 0)
+        key = (
+            "CEF Energy & PCI / PMI (Réseaux UE)"
+            if g.get("sponsor_type") == "UE_PCI"
+            else "Plans Nationaux GRT (THT / HVDC)"
+        )
+        program_buckets[key]["count"] += 1
+        program_buckets[key]["budget"] += budget
+
+    for a in assets:
+        prog = str(a.get("eu_funding_program", "")).upper()
+        budget = int(a.get("eu_funding_eur_m") or 0)
+        if "ASAP" in prog:
+            key = "UE ASAP / EDIP (Munitions & Chimie BITD)"
+        elif "CRMA" in prog:
+            key = "CRMA & BEI (Métaux Critiques)"
+        else:
+            key = "IPCEI & Innovation Fund (H2 / Batteries)"
+        program_buckets[key]["count"] += 1
+        program_buckets[key]["budget"] += budget
+
+    funding_programs = [
+        FundingProgramStat(
+            program=name,
+            projects_count=data["count"],
+            total_budget_eur_m=data["budget"],
+            focus=data["focus"],
+        )
+        for name, data in program_buckets.items()
+    ]
+
+    # Chronologie 2026–2035
+    timeline: list[TimelineMilestone] = []
+    for g in grid_lines:
+        yr = _extract_year(str(g.get("commissioning_year", "")))
+        if yr and 2026 <= yr <= 2035:
+            timeline.append(
+                TimelineMilestone(
+                    id=g["line_id"],
+                    year=yr,
+                    year_label=str(g["commissioning_year"]),
+                    name=g["name"],
+                    kind="Réseau THT / HVDC",
+                    category=g["voltage_kv"],
+                    countries=list(g["countries"]),
+                    capacity_label=f"{int(g['capacity_mw']):,} MW".replace(",", " "),
+                    budget_eur_m=g.get("estimated_budget_eur_m"),
+                    funding_program=g["sponsor_label"],
+                    source_url=g["source_url"],
+                )
+            )
+    for a in assets:
+        yr = _extract_year(str(a.get("commissioning_year", "")))
+        if yr and 2026 <= yr <= 2035:
+            timeline.append(
+                TimelineMilestone(
+                    id=a["asset_id"],
+                    year=yr,
+                    year_label=str(a["commissioning_year"]),
+                    name=a["name"],
+                    kind="Actif Critique / CRMA",
+                    category=a["category"],
+                    countries=[a["country_iso2"]],
+                    capacity_label=a["capacity_label"],
+                    budget_eur_m=a.get("eu_funding_eur_m"),
+                    funding_program=a["eu_funding_program"],
+                    source_url=a["source_url"],
+                )
+            )
+    timeline.sort(key=lambda m: (m.year, -(m.budget_eur_m or 0)))
+
+    # Matrice par pays européen
+    country_stats: dict[str, dict[str, int]] = {}
+
+    def _ensure(iso: str) -> dict[str, int]:
+        if iso not in country_stats:
+            country_stats[iso] = {
+                "bitd_sites": 0,
+                "grid_projects": 0,
+                "grid_capacity_mw": 0,
+                "strategic_assets": 0,
+                "power_demand_mw": 0,
+            }
+        return country_stats[iso]
+
+    for fac in facilities:
+        _ensure(fac.country_iso2)["bitd_sites"] += 1
+    for g in grid_lines:
+        for iso in g.get("countries", []):
+            row = _ensure(iso)
+            row["grid_projects"] += 1
+            row["grid_capacity_mw"] += int(g.get("capacity_mw", 0))
+    for a in assets:
+        row = _ensure(a["country_iso2"])
+        row["strategic_assets"] += 1
+        row["power_demand_mw"] += int(a.get("power_demand_mw", 0))
+
+    country_matrix = [
+        CountryMatrixRow(country_iso2=iso, **vals)
+        for iso, vals in sorted(
+            country_stats.items(),
+            key=lambda kv: (
+                -(kv[1]["bitd_sites"] + kv[1]["grid_projects"] + kv[1]["strategic_assets"]),
+                kv[0],
+            ),
+        )
+    ]
+
+    return DashboardSummary(
+        total_bitd_sites=len(facilities),
+        total_grid_projects=len(grid_lines),
+        total_grid_capacity_gw=round(total_grid_mw / 1000.0, 1),
+        total_grid_budget_eur_b=round(total_grid_budget_m / 1000.0, 1),
+        total_strategic_assets=len(assets),
+        total_asset_power_demand_gw=round(total_asset_mw / 1000.0, 2),
+        funding_programs=funding_programs,
+        timeline=timeline,
+        country_matrix=country_matrix,
+    )
+
 
